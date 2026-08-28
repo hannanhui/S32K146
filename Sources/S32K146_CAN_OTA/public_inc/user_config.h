@@ -64,6 +64,13 @@
 //#define EN_ETHERNET_TP
 //#define EN_OTHERS_TP
 
+/*
+ * LIN slave PHY + BSP (LPUART2 / PTD6/PTD7).
+ * Enable this to run LIN path in main: LLD init + LinIf_Init + 1ms MainFunction.
+ * Port your LinIf by implementing symbols in lin_if_port.h (overrides weak stubs).
+ */
+#define EN_LIN_SLAVE
+
 #ifdef EN_CAN_TP
 #define	RX_FUN_ID (0x7FFu)   /*can tp rx function ID*/
 #define	RX_PHY_ID (0x784u)   /*can tp rx phy ID*/
