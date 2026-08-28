@@ -7,9 +7,11 @@
  *
  * BSP sketch:
  *   CLOCK_SYS_Init(...); CLOCK_SYS_UpdateConfiguration(...);
- *   PINS_DRV_Init(...);   // PTC6 RX / PTC7 TX = LPUART1 ALT2
+ *   PINS_DRV_Init(...);   // PTD6 RX / PTD7 TX = LPUART2 ALT2 (EVB LIN)
  *   LPTMR 1ms tick -> LIN_Slave_MainFunction();
  *   LIN_Slave_AppInit();
+ *
+ * Do not confuse with PTC6/PTC7 LPUART1 (OpenSDA console).
  */
 
 #include "lin_slave_hal.h"

@@ -1,5 +1,5 @@
 /*
- * LIN Slave LLD implementation — S32K146 LPUART1.
+ * LIN Slave LLD implementation — S32K146 LPUART2 (EVB LIN / TJA1027).
  *
  * State machine:
  *   WAIT_BREAK -> WAIT_SYNC -> WAIT_PID -> RX_DATA / TX_DATA -> WAIT_BREAK
@@ -38,7 +38,7 @@ typedef enum
  * Private data
  ******************************************************************************/
 
-static LPUART_Type * const s_linBase = LPUART1;
+static LPUART_Type * const s_linBase = LIN_SLAVE_LPUART_BASE;
 static volatile lin_slave_state_t s_state = LIN_ST_UNINIT;
 static lin_slave_callbacks_t s_cb;
 static uint32_t s_baudRate = LIN_SLAVE_DEFAULT_BAUD;
@@ -234,7 +234,7 @@ static bool LIN_Slave_ConfigBaud(uint32_t desiredBaud)
         return false;
     }
 
-    if (STATUS_SUCCESS != CLOCK_SYS_GetFreq(LPUART1_CLK, &srcClk))
+    if (STATUS_SUCCESS != CLOCK_SYS_GetFreq(LIN_SLAVE_LPUART_CLK_NAME, &srcClk))
     {
         return false;
     }
@@ -671,9 +671,9 @@ void LIN_Slave_Init(const lin_slave_config_t *config)
 
     LIN_Hw_EnableErrorIrq(base, true);
 
-    INT_SYS_InstallHandler(LPUART1_RxTx_IRQn, &LIN_Slave_IRQHandler, (isr_t *)0);
-    INT_SYS_SetPriority(LPUART1_RxTx_IRQn, LIN_SLAVE_IRQ_PRIORITY);
-    INT_SYS_EnableIRQ(LPUART1_RxTx_IRQn);
+    INT_SYS_InstallHandler(LIN_SLAVE_LPUART_IRQn, &LIN_Slave_IRQHandler, (isr_t *)0);
+    INT_SYS_SetPriority(LIN_SLAVE_LPUART_IRQn, LIN_SLAVE_IRQ_PRIORITY);
+    INT_SYS_EnableIRQ(LIN_SLAVE_LPUART_IRQn);
 
     LIN_Hw_WriteTe(base, true);
     LIN_Hw_WriteRe(base, true);
@@ -685,7 +685,7 @@ void LIN_Slave_Deinit(void)
 {
     LPUART_Type *base = s_linBase;
 
-    INT_SYS_DisableIRQ(LPUART1_RxTx_IRQn);
+    INT_SYS_DisableIRQ(LIN_SLAVE_LPUART_IRQn);
 
     LIN_Hw_EnableLbkdie(base, false);
     LIN_Hw_EnableRie(base, false);

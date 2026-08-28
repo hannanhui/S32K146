@@ -1,12 +1,13 @@
 /*
  * LIN Slave low-level driver (LLD) for S32K146HFVLQ.
  *
- * Hardware: LPUART1 + LIN break detect (LBKDE/LBKDIF).
+ * Hardware: LPUART2 + LIN break detect (LBKDE/LBKDIF).
+ * Pins (S32K146EVB TJA1027): PTD6 = RX, PTD7 = TX (not PTC6/7 OpenSDA).
  * Scope: break / sync / PID / data / checksum only.
  * LINIF / schedule / diagnostic NAD handling is out of scope (user provided).
  *
  * Typical call sequence:
- *   1) CLOCK_SYS + PINS_DRV already done (PTC6/PTC7 ALT2 = LPUART1)
+ *   1) CLOCK_SYS + PINS_DRV already done (PTD6/PTD7 ALT2 = LPUART2)
  *   2) LIN_Slave_Init(&cfg)
  *   3) In HeaderIndication: fill response type / length / buffer / checksum
  *   4) Call LIN_Slave_MainFunction() every 1 ms (timeout recovery)
@@ -103,8 +104,8 @@ typedef struct
  ******************************************************************************/
 
 /*!
- * @brief Initialize LIN slave on LPUART1 (break detect + IRQ).
- * @note  Does not touch FlexCAN / CANFD.
+ * @brief Initialize LIN slave on LPUART2 (break detect + IRQ).
+ * @note  Does not touch FlexCAN / CANFD. Uses EVB LIN pins PTD6/PTD7.
  */
 void LIN_Slave_Init(const lin_slave_config_t *config);
 

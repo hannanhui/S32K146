@@ -164,6 +164,33 @@ pin_settings_config_t g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_PINS] =
         .gpioBase      = NULL,
         .digitalFilter = false,
     },
+    /* S32K146EVB official LIN PHY (TJA1027): LPUART2 on PTD6/PTD7 ALT2 */
+    {
+        .base          = PORTD,
+        .pinPortIdx    = 6u, /* PTD6 = LPUART2_RX = LIN RX */
+        .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
+        .passiveFilter = false,
+        .driveSelect   = PORT_LOW_DRIVE_STRENGTH,
+        .mux           = PORT_MUX_ALT2,
+        .pinLock       = false,
+        .intConfig     = PORT_DMA_INT_DISABLED,
+        .clearIntFlag  = false,
+        .gpioBase      = NULL,
+        .digitalFilter = false,
+    },
+    {
+        .base          = PORTD,
+        .pinPortIdx    = 7u, /* PTD7 = LPUART2_TX = LIN TX */
+        .pullConfig    = PORT_INTERNAL_PULL_NOT_ENABLED,
+        .passiveFilter = false,
+        .driveSelect   = PORT_LOW_DRIVE_STRENGTH,
+        .mux           = PORT_MUX_ALT2,
+        .pinLock       = false,
+        .intConfig     = PORT_DMA_INT_DISABLED,
+        .clearIntFlag  = false,
+        .gpioBase      = NULL,
+        .digitalFilter = false,
+    },
 };
 
 /* END pin_mux. */
