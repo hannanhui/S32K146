@@ -47,6 +47,9 @@ When you update, please do not forgot to del me and add your info at here.
 #include "watchdog_hal.h"
 #include "boot.h"
 #include "CRC_HAL.h"
+#ifdef EN_LIN_SLAVE
+#include "lin_slave_bsp.h"
+#endif
 
 /*******************************************************************************
  * Variables
@@ -127,7 +130,12 @@ void BOOTLOADER_MAIN_Demo(void)
 	{
 		TP_SystemTickCtl();
 		
-		UDS_SystemTickCtl();
+		UDS_SystemTickCtl();
+
+#ifdef EN_LIN_SLAVE
+		/* LIN LLD timeout recovery + LinIf_MainFunction */
+		LIN_BSP_MainFunction();
+#endif
 
 #ifdef EN_DEBUG_IO		
 		/*toggle LED*/
